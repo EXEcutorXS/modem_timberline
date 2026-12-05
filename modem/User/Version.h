@@ -1,7 +1,7 @@
 #define VERSION_1 121
 #define VERSION_2 0
 #define VERSION_3 0
-#define VERSION_4 32
+#define VERSION_4 33
 /*
 
 Адрес        Длина      Назначение региона
@@ -23,6 +23,10 @@
 //Добавить управление нагрузками
 
 
+
+121.0.0.33
+On controller boot, if the cellular module already answers AT, reboot it with AT+CRESET before init (PWRKEY stays power-on only). Clears leftover HTTP/MQTT/PDP after a controller restart
+MQTT watchdog: 30 min with internet up but no broker session reboots the controller, same last resort as the internet-down watchdog. Not counted without broker credentials, and not while an SMS or USSD is in flight
 
 121.0.0.32
 Identity page is binary: serial uint32, master PIN uint32, assembly uint16, all big-endian at offsets 0, 4 and 8

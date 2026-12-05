@@ -879,7 +879,10 @@ void Modem::doPowerOn(void) {
         break;
     case 1:
         if (atCmd("AT\r\n", 1000)) {
-            if (answer & ANS_OK) { setState(ST_WAIT_READY); }
+            /* Already up: reboot it (case 4). PWRKEY is a power toggle, so a
+               pulse here would turn the module off, not reset it. A silent
+               module is off — fall through and power it on instead. */
+            if (answer & ANS_OK) { step = 4; }
             else { PowerkeyPin.Set(); t = core.getTick(); step++; }
         }
         break;
@@ -888,6 +891,20 @@ void Modem::doPowerOn(void) {
         break;
     case 3:
         if ((core.getTick()-t) >= 500) setState(ST_WAIT_READY);
+        break;
+    case 4:
+        /* Drop HTTP, MQTT and PDP left from before this controller boot.
+           OK means the reboot was accepted; RDY arrives in ST_WAIT_READY.
+           ERROR means the module rejected the command — keep going with it
+           as it is. Log once here: case 5 waits on atCmd for several ticks. */
+        log_info("Modem: reset module\r\n");
+        step++;
+        break;
+    case 5:
+        if (atCmd("AT+CRESET\r\n", 5000)) {
+            if (answer & ANS_OK) setState(ST_WAIT_READY);
+            else setState(ST_INIT);
+        }
         break;
     }
 }
@@ -1173,6 +1190,30 @@ void Modem::doIdle(void) {
        been configured yet — wasted airtime/CPU and, worse, extra time spent
        off ST_IDLE for no possible benefit. */
     bool mqttConfigured = mqtt.broker[0] && mqtt.username[0] && mqtt.password[0];
+
+    /* MQTT-down watchdog. The 5s retry below recovers a normal broker
+       blip; it does not recover a module whose MQTT client is wedged
+       while the PDP context still passes the internet check. Same last
+       resort as the internet watchdog above: 30 minutes of internet
+       without a broker session, then reboot the controller (which also
+       AT+CRESETs the module). Not counted when MQTT was never configured,
+       internet is down (the other watchdog owns that), or an SMS/USSD
+       would be lost. A wrong password trips this too — the reboot repeats
+       every 30 minutes until the credentials are fixed. */
+    static uint32_t mqttDownStart = 0;
+    if (internetAllowed && internet.isInternetConnected && mqttConfigured && !mqtt.connected) {
+        if (mqttDownStart == 0) mqttDownStart = now;
+        if ((now - mqttDownStart) >= 1800000 && !sms.pending && !ussdPending && !otaScratch.startRequested) {
+            bool queued = false;
+            for (int i = 0; i < SMS_QUEUE_MAX; i++) if (sms.queue[i].pending) queued = true;
+            if (!queued) {
+                log_info("[MQTT] no broker for 30 min, rebooting\r\n");
+                NVIC_SystemReset();
+            }
+        }
+    } else {
+        mqttDownStart = 0;
+    }
 
     /* Flat 5s retry, no special-casing for "just came up" vs "retry after a
        failed attempt" (2026-08-21, per explicit request — earlier attempts to

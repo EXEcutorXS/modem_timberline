@@ -192,6 +192,27 @@ public partial class MainWindow : Window
         _link.Send("master");
     }
 
+    private void WritePuk_Click(object sender, RoutedEventArgs e)
+    {
+        if (_atBridge.IsRunning) return;
+        if (!_link.IsOpen)
+        {
+            MessageBox.Show(this, "Connect to the modem first.", "Modem Tool", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        var code = PukBox.Text.Trim();
+        if (code.Length != 8 || !code.All(char.IsDigit))
+        {
+            MessageBox.Show(this, "Enter 8 digits.", "Modem Tool", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        if (MessageBox.Show(this,
+                $"Program master PIN {code}?\nIt can be written only once, and only while the modem has none.",
+                "Modem Tool", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+            return;
+        _link.Send($"set master {code}");
+    }
+
     private static bool CommandNeedsPuk(string command) =>
         command is "admin" or "phone1" or "phone2" or "phone3" or "phone4" or "setpin";
 

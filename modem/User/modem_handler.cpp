@@ -45,9 +45,35 @@ extern "C" void usb_set_config_line(const char* line) {
     setPending = true;
 }
 
+/* `set master 12345678` — program the blank identity field once.
+   Same rule as PGN 1 command 32: programPuk refuses a second write. */
+static bool usbSetMasterPin(const char* line) {
+    if (strncmp(line, "master ", 7) != 0) return false;
+    const char* digits = line + 7;
+    uint32_t value = 0;
+    int n = 0;
+    while (n < 8 && digits[n] >= '0' && digits[n] <= '9') {
+        value = value * 10u + (uint32_t)(digits[n] - '0');
+        n++;
+    }
+    if (n != 8 || digits[8] != '\0') {
+        log_info("[USB SET] master PIN rejected\r\n");
+        return true;
+    }
+    if (!flash.programPuk(value)) {
+        log_info("[USB SET] master PIN rejected\r\n");
+        return true;
+    }
+    log_info("[USB SET] master PIN programmed\r\n");
+    usb_print_puk();
+    return true;
+}
+
 void modem_process_usb_set(void) {
     if (!setPending) return;
     setPending = false;
+
+    if (usbSetMasterPin(setLine)) return;
 
     char pukCode[9];
     const char* line = setLine;

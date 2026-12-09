@@ -29,7 +29,7 @@ void modem_process_emulated_sms(void);
    (usb_process_line() in hw_config.c) — same command syntax and validation
    as an SMS control command (see Library/Sms/timberline_sms.h's
    tl_parse_commands()), applied directly to any Modem::Config/mqtt/internet
-   field a PC tool wants to change: admin/phone1-4/setpin/unit/faultreport/
+   field a PC tool wants to change: master (once, while blank)/admin/phone1-4/setpin/unit/faultreport/
    ack/lang/server/login/password/internet/roaming/2g/apn/apnuser/apnpass.
    Bypasses the SMS admin-phone/PIN auth entirely, since physical USB access
    to the device is its own authorization and there's often no way to learn

@@ -1,7 +1,7 @@
 #define VERSION_1 121
 #define VERSION_2 0
 #define VERSION_3 0
-#define VERSION_4 33
+#define VERSION_4 34
 /*
 
 Адрес        Длина      Назначение региона
@@ -23,6 +23,9 @@
 //Добавить управление нагрузками
 
 
+
+121.0.0.34
+USB `set master 12345678` programs the master PIN once, while the identity field is still blank. Same one-shot rule as PGN 1 command 32.
 
 121.0.0.33
 On controller boot, if the cellular module already answers AT, reboot it with AT+CRESET before init (PWRKEY stays power-on only). Clears leftover HTTP/MQTT/PDP after a controller restart

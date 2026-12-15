@@ -52,7 +52,8 @@ const I18N = {
   en: {
     heater: 'Heater', element: 'Element', floor: 'Floor', engine: 'Engine', eco: 'Eco', storage: 'Storage',
     day: 'Day', fan: 'Fan', night: 'Night',
-    floorHeating: 'Floor heating', engineHeater: 'Engine heater', storageMode: 'Storage mode', misc: 'Misc', raw: 'Raw',
+    floorHeating: 'Floor heating', engineHeater: 'Engine heater', storageMode: 'Storage mode',
+    systemSettings: 'System settings', modemSettings: 'Modem settings', telemetry: 'Telemetry', raw: 'Raw',
     setpoint: 'Setpoint', hysteresis: 'Hysteresis', runTime: 'Run time', unlimited: 'Unlimited',
     telemetryInterval: 'Telemetry interval', language: 'Language',
     theme: 'Theme', themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark',
@@ -79,7 +80,7 @@ const I18N = {
     otaErrorBadSignature: 'Firmware signature check failed',
     otaErrorDowngrade: 'Refusing a firmware older than the one running',
     otaErrorUnknownPrefix: 'Error:',
-    ownFirmware: 'Modem firmware',
+    ownFirmware: 'Modem firmware', modemStatus: 'Modem status',
     selfOtaApply: 'Apply', selfOtaApplyStatusIdle: 'Not applied', selfOtaApplyStatusPending: 'Applying…',
     selfOtaApplyStatusDone: 'Applied', selfOtaApplyNothingStaged: 'Nothing loaded yet',
     deviceAddressLabel: 'Address', deviceVersionLabel: 'version', modemVersionLabel: 'Modem version',
@@ -105,7 +106,8 @@ const I18N = {
   ru: {
     heater: 'Котёл', element: 'ТЭН', floor: 'Пол', engine: 'Двигатель', eco: 'Эко', storage: 'Хранение',
     day: 'День', fan: 'Вентилятор', night: 'Ночь',
-    floorHeating: 'Тёплый пол', engineHeater: 'Подогрев двигателя', storageMode: 'Режим хранения', misc: 'Разное', raw: 'Сырые данные',
+    floorHeating: 'Тёплый пол', engineHeater: 'Подогрев двигателя', storageMode: 'Режим хранения',
+    systemSettings: 'Настройки системы', modemSettings: 'Настройки модема', telemetry: 'Телеметрия', raw: 'Сырые данные',
     setpoint: 'Уставка', hysteresis: 'Гистерезис', runTime: 'Время работы', unlimited: 'Без ограничения',
     telemetryInterval: 'Интервал телеметрии', language: 'Язык',
     theme: 'Тема', themeSystem: 'Системная', themeLight: 'Светлая', themeDark: 'Тёмная',
@@ -132,7 +134,7 @@ const I18N = {
     otaErrorBadSignature: 'Подпись прошивки не сошлась',
     otaErrorDowngrade: 'Прошивка старше той, что уже стоит',
     otaErrorUnknownPrefix: 'Ошибка:',
-    ownFirmware: 'Прошивка модема',
+    ownFirmware: 'Прошивка модема', modemStatus: 'Статус модема',
     selfOtaApply: 'Применить', selfOtaApplyStatusIdle: 'Не применено', selfOtaApplyStatusPending: 'Применяется…',
     selfOtaApplyStatusDone: 'Применено', selfOtaApplyNothingStaged: 'Ничего не загружено',
     deviceAddressLabel: 'Адрес', deviceVersionLabel: 'версия', modemVersionLabel: 'Версия модема',
@@ -158,7 +160,8 @@ const I18N = {
   de: {
     heater: 'Heizung', element: 'Heizelement', floor: 'Fußboden', engine: 'Motor', eco: 'Eco', storage: 'Lagerung',
     day: 'Tag', fan: 'Lüfter', night: 'Nacht',
-    floorHeating: 'Fußbodenheizung', engineHeater: 'Motorheizung', storageMode: 'Lagermodus', misc: 'Sonstiges', raw: 'Rohdaten',
+    floorHeating: 'Fußbodenheizung', engineHeater: 'Motorheizung', storageMode: 'Lagermodus',
+    systemSettings: 'Systemeinstellungen', modemSettings: 'Modem-Einstellungen', telemetry: 'Telemetrie', raw: 'Rohdaten',
     setpoint: 'Sollwert', hysteresis: 'Hysterese', runTime: 'Laufzeit', unlimited: 'Unbegrenzt',
     telemetryInterval: 'Telemetrie-Intervall', language: 'Sprache',
     theme: 'Design', themeSystem: 'System', themeLight: 'Hell', themeDark: 'Dunkel',
@@ -185,7 +188,7 @@ const I18N = {
     otaErrorBadSignature: 'Signatur der Firmware ungültig',
     otaErrorDowngrade: 'Ältere Firmware als die laufende wird abgelehnt',
     otaErrorUnknownPrefix: 'Fehler:',
-    ownFirmware: 'Modem-Firmware',
+    ownFirmware: 'Modem-Firmware', modemStatus: 'Modem-Status',
     selfOtaApply: 'Anwenden', selfOtaApplyStatusIdle: 'Nicht angewendet', selfOtaApplyStatusPending: 'Wird angewendet…',
     selfOtaApplyStatusDone: 'Angewendet', selfOtaApplyNothingStaged: 'Noch nichts geladen',
     deviceAddressLabel: 'Adresse', deviceVersionLabel: 'Version', modemVersionLabel: 'Modem-Version',
@@ -268,12 +271,14 @@ function applyStaticTranslations() {
   $('showLoginBtn').textContent = t('backToLogin');
   $('copySmsBtn').textContent = t('copy');
   $('smsContinueBtn').textContent = t('continueToLogin');
-  $('floorSettings').querySelector('summary').textContent = t('floorHeating');
-  $('engineSettings').querySelector('summary').textContent = t('engineHeater');
-  $('storageSettings').querySelector('summary').textContent = t('storageMode');
-  $('miscSettings').querySelector('summary').textContent = t('misc');
+  $('systemSettings').querySelector('summary').textContent = t('systemSettings');
+  $('floorSettings').querySelector('.settings-subtitle').textContent = t('floorHeating');
+  $('engineSettings').querySelector('.settings-subtitle').textContent = t('engineHeater');
+  $('storageSettings').querySelector('.settings-subtitle').textContent = t('storageMode');
+  $('miscSettings').querySelector('summary').textContent = t('modemSettings');
+  $('telemetryDetails').querySelector('summary').textContent = t('telemetry');
   $('otaSummary').textContent = t('otaDevices');
-  $('selfOtaSummary').textContent = t('ownFirmware');
+  $('selfOtaSummary').textContent = t('modemStatus');
   $('modemVersionLabel').textContent = t('modemVersionLabel');
   $('rawDetails').querySelector('summary').textContent = t('raw');
   $('logoutBtn').textContent = t('logOut');
@@ -294,7 +299,7 @@ const ICON_BUTTONS = [
   { name: 'btnEngine', label: 'engine', icon: ICONS.engine, connectedKey: 'engineConnected' },
 ];
 
-/* Everything else, rendered the old label/ON-off way below the icon row. */
+/* Eco and storage, rendered as switches directly under the zone row. */
 const OTHER_BUTTONS = [
   { name: 'btnEco', label: 'eco' },
   /* Storage mode (HCU PGN 21): forces heater, element and all zones on and
@@ -991,6 +996,9 @@ function renderSettings() {
   updateSettingsGroup('floorSettings', 'floorConnected', FLOOR_SETTINGS);
   updateSettingsGroup('engineSettings', 'engineConnected', ENGINE_SETTINGS);
   updateSettingsGroup('storageSettings', 'storageAvailable', STORAGE_SETTINGS);
+  const anySystem = ['floorSettings', 'engineSettings', 'storageSettings']
+    .some((id) => !$(id).classList.contains('hidden'));
+  $('systemSettings').classList.toggle('hidden', !anySystem);
   updateSettingsGroup('miscSettings', null, MISC_SETTINGS);
 }
 
@@ -2200,6 +2208,26 @@ $('logoutBtn').onclick = () => {
   mqttClient = null;
   showBox('authBox');
 };
+
+/* Devices and Raw stay out of the way. Five quick clicks on the brand
+   name toggle them for this browser; nothing else on the page changes. */
+const EXTRA_UI_KEY = 'timberline-extra';
+let extraUiClicks = [];
+function applyExtraUi() {
+  const on = localStorage.getItem(EXTRA_UI_KEY) === '1';
+  $('otaSettings').classList.toggle('hidden', !on);
+  $('rawDetails').classList.toggle('hidden', !on);
+}
+$('brandMark').onclick = () => {
+  const now = Date.now();
+  extraUiClicks = extraUiClicks.filter((t) => now - t < 2000);
+  extraUiClicks.push(now);
+  if (extraUiClicks.length < 5) return;
+  extraUiClicks = [];
+  localStorage.setItem(EXTRA_UI_KEY, localStorage.getItem(EXTRA_UI_KEY) === '1' ? '0' : '1');
+  applyExtraUi();
+};
+applyExtraUi();
 
 applyTheme(uiTheme); /* re-applies the value the inline <script> in <head> already set on <html> — just populates rawStatus.theme so the Misc select reflects it */
 applyStaticTranslations();

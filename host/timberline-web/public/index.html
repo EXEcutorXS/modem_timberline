@@ -71,6 +71,7 @@
   }
   h1 { font-size: 22px; letter-spacing: -0.02em; margin: 8px 0 20px; }
   h1 a { color: var(--muted); font-size: 13px; font-weight: 400; text-decoration: none; margin-left: 8px; }
+  #brandMark { user-select: none; }
   h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
        color: var(--muted); margin: 20px 0 8px; }
   .hidden { display: none; }
@@ -128,6 +129,9 @@
      in app.js). */
   .settings-group.hidden { display: none; }
   .settings-group > summary { margin: 8px 0; }
+  .settings-subtitle { margin: 12px 0 0; font-size: 13px; font-weight: 600; color: var(--text); }
+  .settings-subgroup { padding-bottom: 4px; }
+  .settings-subgroup.hidden { display: none; }
   .setting-row { margin: 10px 0; }
   .setting-row label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
   .setting-row .setting-value { color: var(--text); font-weight: 600; }
@@ -274,7 +278,8 @@
      card (a third of the row, in % so it scales with the container rather
      than a fixed px floor) is what actually triggers the wrap; flex-grow
      still stretches whichever cards land on each line to fill it evenly. */
-  .zone-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .zone-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 4px; }
+  #buttons { margin: 0 0 8px; }
   .zone-btn {
     position: relative; flex: 1 1 calc(33.333% - 6px); min-width: calc(33.333% - 6px);
     display: flex; flex-direction: column; align-items: center;
@@ -369,7 +374,7 @@
 </style>
 </head>
 <body>
-  <h1>MultiHot <a href="/ble">Bluetooth control →</a> · <a href="/manuals.html">Manuals →</a></h1>
+  <h1><span id="brandMark">MultiHot</span> <a href="/ble">Bluetooth control →</a> · <a href="/manuals.html">Manuals →</a></h1>
 
   <div id="authBox">
     <h3>Log in</h3>
@@ -410,17 +415,25 @@
     <div id="iconRow" class="icon-row"></div>
     <div id="drumRow" class="drum-row"></div>
     <div id="zoneRow" class="zone-row"></div>
-    <details id="floorSettings" class="settings-group hidden">
-      <summary>Floor heating</summary>
+    <div id="buttons"></div>
+    <details id="telemetryDetails" open>
+      <summary>Telemetry</summary>
+      <table id="statusTable"></table>
     </details>
-    <details id="engineSettings" class="settings-group hidden">
-      <summary>Engine heater</summary>
-    </details>
-    <details id="storageSettings" class="settings-group hidden">
-      <summary>Storage mode</summary>
+    <details id="systemSettings" class="settings-group hidden">
+      <summary>System settings</summary>
+      <div id="floorSettings" class="settings-subgroup hidden">
+        <div class="settings-subtitle">Floor heating</div>
+      </div>
+      <div id="engineSettings" class="settings-subgroup hidden">
+        <div class="settings-subtitle">Engine heater</div>
+      </div>
+      <div id="storageSettings" class="settings-subgroup hidden">
+        <div class="settings-subtitle">Storage mode</div>
+      </div>
     </details>
     <details id="miscSettings" class="settings-group">
-      <summary>Misc</summary>
+      <summary>Modem settings</summary>
     </details>
     <!-- Shared across both the self-firmware and per-device OTA sections
          below (single modem.otaErrorReason field on the modem side, not
@@ -433,7 +446,7 @@
          topic, Modem::setOtaError() call sites. -->
     <div id="otaErrorBanner" class="ota-error-banner hidden"></div>
     <details id="selfOtaSettings" class="settings-group">
-      <summary id="selfOtaSummary">Modem firmware</summary>
+      <summary id="selfOtaSummary">Modem status</summary>
       <!-- The modem's own firmware — separate section from "Devices" below
            (own shared modem.ota state, but a fixed single card, not one
            generated per seen CAN device). Built once renderOtaPanel() knows
@@ -463,7 +476,7 @@
         <button id="selfOtaApply"></button></div>
       </div>
     </details>
-    <details id="otaSettings" class="settings-group">
+    <details id="otaSettings" class="settings-group hidden">
       <summary id="otaSummary">Devices</summary>
       <!-- Any device on the CAN bus can show up here (see
            Timberline::recordSeenDevice() on the modem side, which
@@ -484,9 +497,7 @@
       <div id="otaNoDevicesText"></div>
       <div id="otaLoadedSummary" class="ota-status-row"></div>
     </details>
-    <div id="buttons"></div>
-    <table id="statusTable"></table>
-    <details id="rawDetails">
+    <details id="rawDetails" class="hidden">
       <summary>Raw</summary>
       <pre id="statusPre"></pre>
     </details>
@@ -494,6 +505,6 @@
   </div>
 
   <script src="/vendor-mqtt.min.js"></script>
-  <script src="/app.js?v=20261123c"></script>
+  <script src="/app.js?v=20261215c"></script>
 </body>
 </html>

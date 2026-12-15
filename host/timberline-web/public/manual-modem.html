@@ -247,7 +247,7 @@ ru: {
    {id:"tempalarm", title:"Тревога по температуре", html:()=>`
     <p>К модему можно подключить внешний датчик температуры (NTC-термистор 10&nbsp;кОм, B&nbsp;=&nbsp;3950). Если датчик подключён, его показание видно в таблице состояния веб-приложения и в SMS-ответе на <span class="cmd">status</span> («Tmodem»), а также на пульте. Модем может прислать SMS, если температура выйдет за заданные границы.</p>
     <ol>
-      <li>Откройте веб-приложение → «Разное». Строки тревоги появляются только при подключённом датчике.</li>
+      <li>Откройте веб-приложение → «Настройки модема». Строки тревоги появляются только при подключённом датчике.</li>
       <li>Включите <b>«Тревога по температуре модема (SMS)»</b>.</li>
       <li>Ползунками задайте <b>нижнюю</b> и <b>верхнюю границу</b> в градусах Цельсия (от −40 до 100 °C; нижняя всегда меньше верхней).</li>
     </ol>
@@ -259,7 +259,7 @@ ru: {
     </ul>
     <p>Доступно начиная с версии программы модема 121.0.0.22.</p>`},
    {id:"timesync", title:"Синхронизация времени", html:()=>`
-    <p>Модем может сам устанавливать время во всей системе по интернету. В веб-приложении откройте «Разное», включите <b>«Время из интернета»</b> и выберите <b>часовой пояс</b>. Обе настройки хранятся на сервере (брокере), поэтому модем получает их при каждом подключении, а в самом модеме ничего сохранять не нужно.</p>
+    <p>Модем может сам устанавливать время во всей системе по интернету. В веб-приложении откройте «Настройки модема», включите <b>«Время из интернета»</b> и выберите <b>часовой пояс</b>. Обе настройки хранятся на сервере (брокере), поэтому модем получает их при каждом подключении, а в самом модеме ничего сохранять не нужно.</p>
     <ul>
       <li>Раз в 10 минут модем запрашивает точное время у NTP-сервера (pool.ntp.org) по мобильному интернету. Если интернета нет, время не меняется, а повторная попытка делается через минуту.</li>
       <li>Из выбранного пояса модем вычисляет местное время, в том числе автоматически переходит на летнее и обратно (правила ЕС и США; для остальных поясов перехода нет).</li>
@@ -386,7 +386,7 @@ en: {
    {id:"tempalarm", title:"Temperature alarm", html:()=>`
     <p>An external temperature sensor (NTC thermistor 10&nbsp;kΩ, B&nbsp;=&nbsp;3950) can be connected to the modem. When it is fitted, its reading is shown in the web app's status table, in the SMS reply to <span class="cmd">status</span> (“Tmodem”) and on the panel. The modem can text you when the temperature leaves a range you set.</p>
     <ol>
-      <li>Open the web app → “Misc”. The alarm rows only appear when a sensor is connected.</li>
+      <li>Open the web app → “Modem settings”. The alarm rows only appear when a sensor is connected.</li>
       <li>Turn on <b>“Modem temperature alarm (SMS)”</b>.</li>
       <li>Set the <b>lower</b> and <b>upper limit</b> with the sliders, in degrees Celsius (−40 to 100 °C; the lower one is always below the upper one).</li>
     </ol>
@@ -398,7 +398,7 @@ en: {
     </ul>
     <p>Available from modem software version 121.0.0.22.</p>`},
    {id:"timesync", title:"Time synchronization", html:()=>`
-    <p>The modem can set the time across the whole system from the internet. In the web app open “Misc”, turn on <b>“Time from internet”</b> and choose the <b>time zone</b>. Both settings are stored on the server (the broker), so the modem receives them on every connection and nothing has to be saved in the modem itself.</p>
+    <p>The modem can set the time across the whole system from the internet. In the web app open “Modem settings”, turn on <b>“Time from internet”</b> and choose the <b>time zone</b>. Both settings are stored on the server (the broker), so the modem receives them on every connection and nothing has to be saved in the modem itself.</p>
     <ul>
       <li>Every 10 minutes the modem asks an NTP server (pool.ntp.org) for the exact time over the mobile internet. With no internet the time is left alone and the attempt is repeated after a minute.</li>
       <li>From the chosen zone the modem works out local time, including automatic switching to summer time and back (EU and US rules; other zones have no switching).</li>
@@ -523,7 +523,7 @@ de: {
    {id:"tempalarm", title:"Temperaturalarm", html:()=>`
     <p>An das Modem kann ein externer Temperatursensor (NTC-Thermistor 10&nbsp;kΩ, B&nbsp;=&nbsp;3950) angeschlossen werden. Ist er vorhanden, erscheint sein Wert in der Statustabelle der Web-App, in der SMS-Antwort auf <span class="cmd">status</span> („Tmodem“) und am Panel. Das Modem kann eine SMS senden, wenn die Temperatur den eingestellten Bereich verlässt.</p>
     <ol>
-      <li>Öffnen Sie die Web-App → „Sonstiges“. Die Alarmzeilen erscheinen nur, wenn ein Sensor angeschlossen ist.</li>
+      <li>Öffnen Sie die Web-App → „Modem-Einstellungen“. Die Alarmzeilen erscheinen nur, wenn ein Sensor angeschlossen ist.</li>
       <li>Schalten Sie <b>„Temperaturalarm des Modems (SMS)“</b> ein.</li>
       <li>Stellen Sie mit den Reglern die <b>untere</b> und die <b>obere Grenze</b> in Grad Celsius ein (−40 bis 100 °C; die untere liegt immer unter der oberen).</li>
     </ol>
@@ -535,7 +535,7 @@ de: {
     </ul>
     <p>Verfügbar ab Modem-Softwareversion 121.0.0.22.</p>`},
    {id:"timesync", title:"Zeitsynchronisation", html:()=>`
-    <p>Das Modem kann die Uhrzeit im gesamten System aus dem Internet einstellen. Öffnen Sie in der Web-App „Sonstiges“, schalten Sie <b>„Zeit aus dem Internet“</b> ein und wählen Sie die <b>Zeitzone</b>. Beide Einstellungen werden auf dem Server (Broker) gespeichert; das Modem erhält sie bei jeder Verbindung, im Modem selbst muss nichts gespeichert werden.</p>
+    <p>Das Modem kann die Uhrzeit im gesamten System aus dem Internet einstellen. Öffnen Sie in der Web-App „Modem-Einstellungen“, schalten Sie <b>„Zeit aus dem Internet“</b> ein und wählen Sie die <b>Zeitzone</b>. Beide Einstellungen werden auf dem Server (Broker) gespeichert; das Modem erhält sie bei jeder Verbindung, im Modem selbst muss nichts gespeichert werden.</p>
     <ul>
       <li>Alle 10 Minuten fragt das Modem über das mobile Internet die genaue Zeit bei einem NTP-Server (pool.ntp.org) ab. Ohne Internet bleibt die Uhrzeit unverändert, nach einer Minute wird es erneut versucht.</li>
       <li>Aus der gewählten Zone berechnet das Modem die Ortszeit, einschließlich automatischer Umstellung auf Sommerzeit und zurück (EU- und US-Regeln; andere Zonen haben keine Umstellung).</li>

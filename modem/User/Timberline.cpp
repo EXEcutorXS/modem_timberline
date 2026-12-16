@@ -2139,103 +2139,96 @@ static uint8_t apInt(char* buf, uint8_t n, int16_t v) {
     return n;
 }
 
-static const char* stageStr(heaterStateIcon_t s, bool de) {
+static const char* stageStr(heaterStateIcon_t s) {
     switch (s) {
-        case ignition:    return de ? "zuend" : "IGN";  /* ignition/warming combined */
-        case workOnPower: return de ? "betr"  : "work";
-        case blowing:     return de ? "blas"  : "blow";
+        case ignition:    return "ign";
+        case workOnPower: return "work";
+        case blowing:     return "blow";
         default:          return "idle";
     }
+}
+
+/* One short line: "<tag> on|off <now>><set>". tag is "F" or "N". */
+static uint8_t apLoadLine(char* msg, uint8_t n, const char* tag, bool on, int8_t nowC, int setpointC) {
+    n = apStr(msg, n, tag);
+    n = apStr(msg, n, on ? " on " : " off ");
+    n = apInt(msg, n, dispTemp(nowC));
+    n = apStr(msg, n, ">");
+    n = apInt(msg, n, dispTemp((int8_t)setpointC));
+    if (n < 139) msg[n++] = '\n';
+    return n;
 }
 
 void Timberline::sendStatus(const char* phone, bool german) {
     static char msg[141];
     uint8_t n = 0;
-    const char* u = UNIT_STR();
-    bool de = german;
+    (void)german; /* one layout for both languages, so five zones still fit */
 
-    /* ── Storage mode first: burner/element/zones below are all forced on by it ── */
+    /* Storage forces the burner, element and zones on. One word up front. */
     if (StorageButton) {
-        n = apStr(msg, n, de ? "Lagermodus ein" : "storage mode on");
-        msg[n++] = '\n';
+        n = apStr(msg, n, "stor");
+        if (n < 139) msg[n++] = '\n';
     }
 
-    /* ── Burner ── */
-    n = apStr(msg, n, de ? "Brenner:" : "Burn:");
+    n = apStr(msg, n, "B ");
     if (HeaterButton) {
-        n = apStr(msg, n, de ? "ein-" : "on-");
-        n = apStr(msg, n, stageStr(heaterStateIcon, de));
-        n = apStr(msg, n, "-");
+        n = apStr(msg, n, "on ");
+        n = apStr(msg, n, stageStr(heaterStateIcon));
+        n = apStr(msg, n, " ");
         n = apInt(msg, n, dispTemp((int8_t)heaters.Instances[mainHeaterNum].Tliquid));
-        n = apStr(msg, n, u);
     } else {
-        n = apStr(msg, n, de ? "aus" : "off");
+        n = apStr(msg, n, "off");
     }
-    msg[n++] = '\n';
+    if (n < 139) msg[n++] = '\n';
 
-    /* ── Element (skip if disabled) ── */
     if (!elementDisabled) {
-        n = apStr(msg, n, de ? "Heizst:" : "Elm:");
-        n = apStr(msg, n, elementState ? (de ? "ein" : "on") : (de ? "aus" : "off"));
-        msg[n++] = '\n';
+        n = apStr(msg, n, elementState ? "E on" : "E off");
+        if (n < 139) msg[n++] = '\n';
     }
 
-    /* ── Zones (only real user-controllable zones — dependent heater (1) or
-       radiator (3) — not unconnected (0) and not defrost (2), which is
-       always-on and not user-controllable) ── */
+    /* Zones: dependent heater (1) or radiator (3). "1h 22>24" is heat,
+       v is vent, "-" is off. Day setpoint, same as before. */
     for (uint8_t i = 0; i < ZONE_COUNT; i++) {
         if (zoneConnected[i] != 1 && zoneConnected[i] != 3) continue;
-        msg[n++] = 'Z';
-        msg[n++] = '1' + i;
-        msg[n++] = ' ';
-        switch (zoneStates[i]) {
-            case heat: n = apStr(msg, n, de ? "heiz"  : "heat"); break;
-            case vent: n = apStr(msg, n, de ? "lueft" : "vent"); break;
-            default:   n = apStr(msg, n, de ? "aus"   : "off");  break;
-        }
-        msg[n++] = ' ';
+        if (n < 139) msg[n++] = '1' + i;
+        char mode = '-';
+        if (zoneStates[i] == heat) mode = 'h';
+        else if (zoneStates[i] == vent) mode = 'v';
+        if (n < 139) msg[n++] = mode;
+        n = apStr(msg, n, " ");
         n = apInt(msg, n, dispTemp(zoneCurrentTemp[i]));
-        n = apStr(msg, n, u);
-        n = apStr(msg, n, "->");
+        n = apStr(msg, n, ">");
         n = apInt(msg, n, dispTemp((int8_t)zoneDaySetpoint[i]));
-        n = apStr(msg, n, u);
-        msg[n++] = '\n';
+        if (n < 139) msg[n++] = '\n';
     }
 
-    /* ── Tank, outdoor ── */
-    n = apStr(msg, n, "Ttank:");
+    if (floorConnected)
+        n = apLoadLine(msg, n, "F", FloorButton, floorTemperature, floorSetpoint);
+    if (engineConnected)
+        n = apLoadLine(msg, n, "N", EngineButton, engineTemperature, engineSetpoint);
+
+    n = apStr(msg, n, "Tk");
     n = apInt(msg, n, dispTemp(tankTemperature));
-    n = apStr(msg, n, u); msg[n++] = '\n';
-
-    n = apStr(msg, n, de ? "Tauss:" : "Tout:");
+    n = apStr(msg, n, " Out");
     n = apInt(msg, n, dispTemp(outdoorTemperature));
-    n = apStr(msg, n, u); msg[n++] = '\n';
-
-    /* ── Voltage ── */
+    n = apStr(msg, n, " ");
     int16_t v10 = (int16_t)(heaters.Instances[mainHeaterNum].Voltage * 10.0f + 0.5f);
-    if (v10 >= 100) { if (n < 139) msg[n++] = '0' + v10/100; }
-    if (n < 139) msg[n++] = '0' + (v10/10)%10;
+    if (v10 >= 100 && n < 139) msg[n++] = '0' + v10 / 100;
+    if (n < 139) msg[n++] = '0' + (v10 / 10) % 10;
     if (n < 139) msg[n++] = '.';
-    if (n < 139) msg[n++] = '0' + v10%10;
-    n = apStr(msg, n, "V");
-    msg[n++] = '\n';
+    if (n < 139) msg[n++] = '0' + v10 % 10;
+    n = apStr(msg, n, modem.config.tempUnit == 1 ? "V F" : "V C");
+    if (n < 139) msg[n++] = '\n';
 
-    /* ── Internet / MQTT ── */
-    n = apStr(msg, n, "Internet:");
-    n = apStr(msg, n, modem.internet.isInternetConnected ? (de ? "ein" : "on") : (de ? "aus" : "off"));
-    msg[n++] = '\n';
+    n = apStr(msg, n, "net ");
+    n = apStr(msg, n, modem.internet.isInternetConnected ? "on" : "off");
+    n = apStr(msg, n, " mqtt ");
+    n = apStr(msg, n, modem.mqtt.connected ? "on" : "off");
 
-    n = apStr(msg, n, "MQTT:");
-    n = apStr(msg, n, modem.mqtt.connected ? (de ? "ein" : "on") : (de ? "aus" : "off"));
-
-    /* ── Optional external NTC on A1 (see Library/Ntc) — only shown if a
-       sensor is actually wired up, same "hardware not always there" idea
-       as the zones above and floor/engine elsewhere in this file. */
     if (ntc.connected) {
-        msg[n++] = '\n';
-        n = apStr(msg, n, "Tmodem:");
+        if (n < 139) msg[n++] = '\n';
+        n = apStr(msg, n, "Tm ");
         n = apInt(msg, n, dispTemp(ntc.temperature));
-        n = apStr(msg, n, u);
     }
 
     msg[n] = 0;

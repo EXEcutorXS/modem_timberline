@@ -1,7 +1,7 @@
 #define VERSION_1 121
 #define VERSION_2 0
 #define VERSION_3 0
-#define VERSION_4 34
+#define VERSION_4 35
 /*
 
 Адрес        Длина      Назначение региона
@@ -23,6 +23,9 @@
 //Добавить управление нагрузками
 
 
+
+121.0.0.35
+Status SMS is one short message: stor, B, E, zone lines like 1h 22>24, F and N when fitted, then Tk/Out/voltage, net/mqtt and Tm. Fits five zones plus floor and engine.
 
 121.0.0.34
 USB `set master 12345678` programs the master PIN once, while the identity field is still blank. Same one-shot rule as PGN 1 command 32.

@@ -93,9 +93,9 @@ const CMDS = [
  ["engine","motor","on/off или 0/1; 1..80 (32..176 F)","on/off or 0/1; 1..80 (32..176 F)","ein/aus; 1..80 (32..176 F)",
   "Включение предпускового подогрева двигателя или его уставка температуры.","Engine preheat on/off, or its setpoint.","Motorvorwärmung ein/aus oder ihr Sollwert."],
  ["status  /  ?","status  /  ?","—","—","—",
-  "Запрашивает состояние системы. Если включён режим хранения, ответ начинается со строки «storage mode on». Далее ответ содержит состояние горелки и ТЭНа, текущую и заданную температуру зон, таймер, температуру бака, напряжение, состояние интернета и MQTT, а также температуру модема, если подключён датчик.",
-  "Requests the system status. If storage mode is on, the reply starts with the line “storage mode on”. The reply then contains burner and element state, current and target temperature of each zone, timer, tank temperature, supply voltage, internet and MQTT state, and the modem temperature if the sensor is connected.",
-  "Fragt den Systemstatus ab. Ist der Lagermodus eingeschaltet, beginnt die Antwort mit der Zeile „Lagermodus ein“. Danach enthält die Antwort Brenner- und Heizstab-Zustand, Ist- und Soll-Temperatur der Zonen, Timer, Tanktemperatur, Spannung, Internet- und MQTT-Status sowie die Modemtemperatur, falls der Sensor angeschlossen ist."],
+  "Запрашивает состояние одним коротким SMS. stor — режим хранения. B on work 75 — горелка (idle, blow, ign, work) и её температура, E on — ТЭН. 1h 22>24 — зона 1 греет, сейчас 22, уставка 24; v — вентиляция, - — выкл. F и N — тёплый пол и двигатель, только если подключены. Tk — бак, Out — улица, затем напряжение и буква C или F. net и mqtt — связь. Tm — датчик модема.",
+  "Requests the status in one short SMS. stor means storage mode. B on work 75 is the burner (idle, blow, ign, work) and its temperature, E on is the element. 1h 22>24 is zone 1 heating, 22 now, setpoint 24; v is vent, - is off. F and N are floor and engine, only when fitted. Tk is the tank, Out is outdoors, then voltage and a C or F. net and mqtt are the links. Tm is the modem sensor.",
+  "Fragt den Status in einer kurzen SMS ab. stor ist der Lagermodus. B on work 75 ist der Brenner (idle, blow, ign, work) und seine Temperatur, E on der Heizstab. 1h 22>24 ist Zone 1 im Heizen, jetzt 22, Soll 24; v ist Lüften, - ist aus. F und N sind Fußboden und Motor, nur wenn angeschlossen. Tk ist der Tank, Out draußen, dann Spannung und C oder F. net und mqtt sind die Verbindungen. Tm ist der Modemfühler."],
  ["warmup","aufwaermen","burner / element / both (по умолчанию burner)","burner / element / both (burner is default)","brenner / heizstab / beide (brenner ist Standard)",
   "Включает горелку и/или ТЭН и переводит все зоны в режим отопления.",
   "Enables the burner and/or element and sets all zones to heat mode.",
@@ -304,7 +304,7 @@ ru: {
       <tr><td>Сам собой перестал работать интернет</td><td>Отправьте <span class="cmd">reset</span>, чтобы перезагрузить модем. Если не помогает — обратитесь в сервис.</td></tr>
     </tbody></table></div>`},
    {id:"update", title:"Обновление программы", html:()=>`
-    <p>Версию программы модема можно посмотреть на экране «Версии прошивки» пульта (строка «Модем») и в веб-приложении. Обновление выполняется по сети из веб-приложения либо с помощью программы CAN Tool; обновлять устройства следует только версиями, предназначенными для их типа.</p>`}
+    <p>Версию программы модема можно посмотреть на экране «Версии прошивки» пульта (строка «Модем») и в веб-приложении. Обновление выполняется по сети из веб-приложения либо с помощью программы CAN Tool; обновлять устройства следует только версиями, предназначенными для их типа. Обновление по сети проводите только с отключённым USB-кабелем.</p>`}
   ]
 },
 en: {
@@ -443,7 +443,7 @@ en: {
       <tr><td>Internet stopped working by itself</td><td>Send <span class="cmd">reset</span> to reboot the modem. If that does not help, contact service.</td></tr>
     </tbody></table></div>`},
    {id:"update", title:"Software update", html:()=>`
-    <p>The modem's software version is shown on the panel's “Firmware versions” screen (the “Modem” line) and in the web app. Updates are done over the network from the web app or with the CAN Tool program; always update devices only with versions built for their type.</p>`}
+    <p>The modem's software version is shown on the panel's “Firmware versions” screen (the “Modem” line) and in the web app. Updates are done over the network from the web app or with the CAN Tool program; always update devices only with versions built for their type. Update over the network only with the USB cable unplugged.</p>`}
   ]
 },
 de: {
@@ -580,7 +580,7 @@ de: {
       <tr><td>Internet funktioniert plötzlich nicht mehr</td><td>Mit <span class="cmd">neustart</span> das Modem neu starten. Hilft das nicht, den Service kontaktieren.</td></tr>
     </tbody></table></div>`},
    {id:"update", title:"Software-Update", html:()=>`
-    <p>Die Softwareversion des Modems wird auf dem Bildschirm „Firmware-Versionen“ des Panels (Zeile „Modem“) und in der Web-App angezeigt. Updates erfolgen über das Netzwerk aus der Web-App oder mit dem Programm CAN Tool; Geräte dürfen nur mit Versionen aktualisiert werden, die für ihren Typ gebaut sind.</p>`}
+    <p>Die Softwareversion des Modems wird auf dem Bildschirm „Firmware-Versionen“ des Panels (Zeile „Modem“) und in der Web-App angezeigt. Updates erfolgen über das Netzwerk aus der Web-App oder mit dem Programm CAN Tool; Geräte dürfen nur mit Versionen aktualisiert werden, die für ihren Typ gebaut sind. Ein Update über das Netzwerk nur bei abgezogenem USB-Kabel durchführen.</p>`}
   ]
 }
 };

@@ -29,7 +29,7 @@
 <script>
 const IMG = "img/pu36/";
 const PW = 1024, PH = 600;
-/* Геометрия общая. Подписи — в COPY. Кадры — макет английской светлой темы: фон экрана и кнопки. */
+/* Геометрия общая. Подписи — в COPY. Кадры — русский макет PU36DARK. */
 const GEOM = {
   home:{img:"00_main.png", hot:[
     [0,0,204,68,"logo"],[205,4,265,63,"err"],[268,5,328,64,"modem"],[956,4,1012,60,"gear"],
@@ -81,7 +81,7 @@ ru:{
   docTitle:"Пульт ПУ-36", crumb:"Руководства",
   eyebrow:"Изделие · панель управления Timberline",
   h1:"Пульт ПУ-36",
-  lede:"Основная сенсорная панель системы. Ниже — экран за экраном: что на нём видно и что делает касание. Снимки — макет английской светлой темы: фон экрана и кнопки в типичном состоянии.",
+  lede:"Основная сенсорная панель системы. Ниже — экран за экраном: что на нём видно и что делает касание. Снимки — русский макет пульта: фон экрана и кнопки в типичном состоянии.",
   npControl:"Управление", npControlV:"сенсор 1024×600",
   npLink:"Связь", npLinkV:"CAN, опц. модем и Bluetooth", npDoc:"Документ",
   tocLabel:"Содержание",
@@ -136,7 +136,7 @@ ru:{
     sleep:{tag:"Экран 14 · сон", title:"Сон", access:"Сам, когда истекает тайм-аут подсветки.",
       lede:"Тёмные часы. Любое касание возвращает на главный экран и включает подсветку.",
       t:{wake:["Касание","Пробуждение."]}},
-    contacts:{tag:"Экран 15 · контакты", title:"Контакты", access:"Логотип Timberline на главном экране.",
+    contacts:{tag:"Экран 15 · контакты", title:"Контакты", access:"Логотип MultiHot на главном экране.",
       lede:"Координаты производителя. Левое меню ведёт обратно в настройки.",
       t:{back:["Назад","На главный экран."]}}
   }
@@ -145,7 +145,7 @@ en:{
   docTitle:"PU-36 control panel", crumb:"Manuals",
   eyebrow:"Product · Timberline control panel",
   h1:"PU-36 control panel",
-  lede:"The main touch panel of the system. Below, screen by screen: what you see and what a tap does. Pictures are a mock-up of the English light theme: the screen background with its buttons in a typical state.",
+  lede:"The main touch panel of the system. Below, screen by screen: what you see and what a tap does. Pictures are the Russian mock-up of the panel: the screen background with its buttons in a typical state.",
   npControl:"Control", npControlV:"1024×600 touchscreen",
   npLink:"Connectivity", npLinkV:"CAN, optional modem and Bluetooth", npDoc:"Document",
   tocLabel:"Contents",
@@ -200,7 +200,7 @@ en:{
     sleep:{tag:"Screen 14 · sleep", title:"Sleep", access:"By itself, when the backlight timeout expires.",
       lede:"A dark clock. Any touch returns home and turns the backlight on.",
       t:{wake:["Touch","Wakes the panel."]}},
-    contacts:{tag:"Screen 15 · contacts", title:"Contacts", access:"The Timberline logo on the home screen.",
+    contacts:{tag:"Screen 15 · contacts", title:"Contacts", access:"The MultiHot logo on the home screen.",
       lede:"The manufacturer's details. The left menu leads back into settings.",
       t:{back:["Back","Home."]}}
   }
@@ -209,7 +209,7 @@ de:{
   docTitle:"Bedienpanel PU-36", crumb:"Anleitungen",
   eyebrow:"Produkt · Timberline-Bedienpanel",
   h1:"Bedienpanel PU-36",
-  lede:"Das Haupt-Touchpanel des Systems. Im Folgenden Bildschirm für Bildschirm: was zu sehen ist und was eine Berührung bewirkt. Die Bilder sind ein Mock-up der englischen hellen Oberfläche: Bildschirmhintergrund mit Tasten in einem typischen Zustand.",
+  lede:"Das Haupt-Touchpanel des Systems. Im Folgenden Bildschirm für Bildschirm: was zu sehen ist und was eine Berührung bewirkt. Die Bilder sind das russische Mock-up des Panels: Bildschirmhintergrund mit Tasten in einem typischen Zustand.",
   npControl:"Bedienung", npControlV:"Touchscreen 1024×600",
   npLink:"Anbindung", npLinkV:"CAN, optional Modem und Bluetooth", npDoc:"Dokument",
   tocLabel:"Inhalt",
@@ -264,7 +264,7 @@ de:{
     sleep:{tag:"Bildschirm 14 · Schlaf", title:"Schlaf", access:"Von selbst, wenn das Beleuchtungs-Timeout abläuft.",
       lede:"Eine dunkle Uhr. Jede Berührung geht zum Startbildschirm und schaltet die Beleuchtung ein.",
       t:{wake:["Berührung","Weckt das Panel."]}},
-    contacts:{tag:"Bildschirm 15 · Kontakte", title:"Kontakte", access:"Das Timberline-Logo auf dem Startbildschirm.",
+    contacts:{tag:"Bildschirm 15 · Kontakte", title:"Kontakte", access:"Das MultiHot-Logo auf dem Startbildschirm.",
       lede:"Die Angaben des Herstellers. Das linke Menü führt zurück in die Einstellungen.",
       t:{back:["Zurück","Zum Startbildschirm."]}}
   }
@@ -317,7 +317,7 @@ function render(lang){
       <div class="screen-head"><span class="tag">${s.tag}</span><h2>${s.title}</h2>
       <p class="access"><b>${ACCESS[lang]}</b> ${s.access}</p><p class="lede">${s.lede}</p></div>
       <div class="spec stack"><figure class="frame wide"><div class="screen-inner">
-        <img src="${IMG}${g.img}" alt="${s.title}">${hotspotHTML(g.hot, s.t)}
+        <img src="${IMG}${g.img}?v=20261216c" alt="${s.title}">${hotspotHTML(g.hot, s.t)}
       </div></figure><ul class="legend">${legendHTML(g.hot, s.t)}</ul></div>
       ${s.extra||""}</section>`;
   }).join("");

@@ -29,7 +29,7 @@
 <script>
 const IMG = "img/pu36/";
 const PW = 1024, PH = 600;
-/* Геометрия общая. Подписи — в COPY. Кадры — русский макет PU36DARK. */
+/* Геометрия общая. Подписи — в COPY. Кадры — макет PU36DARK на языке инструкции. */
 const GEOM = {
   home:{img:"00_main.png", hot:[
     [0,0,204,68,"logo"],[205,4,265,63,"err"],[268,5,328,64,"modem"],[956,4,1012,60,"gear"],
@@ -145,7 +145,7 @@ en:{
   docTitle:"PU-36 control panel", crumb:"Manuals",
   eyebrow:"Product · Timberline control panel",
   h1:"PU-36 control panel",
-  lede:"The main touch panel of the system. Below, screen by screen: what you see and what a tap does. Pictures are the Russian mock-up of the panel: the screen background with its buttons in a typical state.",
+  lede:"The main touch panel of the system. Below, screen by screen: what you see and what a tap does. Pictures are the English mock-up of the panel: the screen background with its buttons in a typical state.",
   npControl:"Control", npControlV:"1024×600 touchscreen",
   npLink:"Connectivity", npLinkV:"CAN, optional modem and Bluetooth", npDoc:"Document",
   tocLabel:"Contents",
@@ -209,7 +209,7 @@ de:{
   docTitle:"Bedienpanel PU-36", crumb:"Anleitungen",
   eyebrow:"Produkt · Timberline-Bedienpanel",
   h1:"Bedienpanel PU-36",
-  lede:"Das Haupt-Touchpanel des Systems. Im Folgenden Bildschirm für Bildschirm: was zu sehen ist und was eine Berührung bewirkt. Die Bilder sind das russische Mock-up des Panels: Bildschirmhintergrund mit Tasten in einem typischen Zustand.",
+  lede:"Das Haupt-Touchpanel des Systems. Im Folgenden Bildschirm für Bildschirm: was zu sehen ist und was eine Berührung bewirkt. Die Bilder sind das deutsche Mock-up des Panels: Bildschirmhintergrund mit Tasten in einem typischen Zustand.",
   npControl:"Bedienung", npControlV:"Touchscreen 1024×600",
   npLink:"Anbindung", npLinkV:"CAN, optional Modem und Bluetooth", npDoc:"Dokument",
   tocLabel:"Inhalt",
@@ -317,7 +317,7 @@ function render(lang){
       <div class="screen-head"><span class="tag">${s.tag}</span><h2>${s.title}</h2>
       <p class="access"><b>${ACCESS[lang]}</b> ${s.access}</p><p class="lede">${s.lede}</p></div>
       <div class="spec stack"><figure class="frame wide"><div class="screen-inner">
-        <img src="${IMG}${g.img}?v=20261216c" alt="${s.title}">${hotspotHTML(g.hot, s.t)}
+        <img src="${IMG}${lang}/${g.img}?v=20261216h" alt="${s.title}">${hotspotHTML(g.hot, s.t)}
       </div></figure><ul class="legend">${legendHTML(g.hot, s.t)}</ul></div>
       ${s.extra||""}</section>`;
   }).join("");
